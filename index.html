@@ -57,7 +57,7 @@
             <div class="flex justify-between items-center h-20">
                 <div class="flex items-center gap-3">
                     <a href="https://donboscosur.org/inicio/organizacion/archivo-historico-salesiano/" class="flex items-center gap-3 group" title="Ir a la web institucional Don Bosco Sur">
-                        <img src="http://181.197.198.42/uploads/r/g5d7-2xnp-3zhn/conf/logo.png" alt="Archivo Histórico Salesiano Logo" class="h-12 w-auto">
+                        <img src="http://atom.donboscosur.org/uploads/r/g5d7-2xnp-3zhn/conf/logo.png" alt="Archivo Histórico Salesiano Logo" class="h-12 w-auto">
                         <div class="flex flex-col">
                             <span class="text-xl font-bold text-salesian-dark group-hover:text-salesian-blue transition-colors duration-300">Archivo Histórico Salesiano</span>
                             <span class="text-sm text-salesian-blue group-hover:text-salesian-dark transition-colors duration-300">Argentina Sur</span>
@@ -67,7 +67,7 @@
                 <nav class="hidden md:flex space-x-8">
                     <a href="#" class="text-gray-600 hover:text-salesian-blue font-medium transition">Inicio</a>
                     <a href="#fondos" class="text-gray-600 hover:text-salesian-blue font-medium transition">Fondos Documentales</a>
-                    <a href="http://181.197.198.42/" class="px-4 py-2 bg-salesian-blue text-white rounded-full text-sm font-medium hover:bg-salesian-dark transition shadow-sm">
+                    <a href="http://atom.donboscosur.org/" class="px-4 py-2 bg-salesian-blue text-white rounded-full text-sm font-medium hover:bg-salesian-dark transition shadow-sm">
                         Acceso Atom
                     </a>
                 </nav>
@@ -81,7 +81,7 @@
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
             <h1 class="text-4xl md:text-5xl font-bold text-gray-900 font-serif tracking-tight mb-6 transition-opacity hover:opacity-80">
                 <!-- TODO: Change to relative path "/index.php/g5d7-2xnp-3zhn" when deployed on the same server/domain -->
-                <a href="http://181.197.198.42/index.php/g5d7-2xnp-3zhn" title="Ver perfil institucional en AtoM">
+                <a href="http://atom.donboscosur.org/index.php/g5d7-2xnp-3zhn" title="Ver perfil institucional en AtoM">
                     Archivo Histórico Salesiano de Argentina Sur <br>
                     <span class="text-salesian-blue">Sede Bahía Blanca</span>
                 </a>
@@ -344,7 +344,7 @@
 
                         const initials = fund.name.split(',')[1].trim().charAt(0) + fund.name.split(',')[0].charAt(0);
                         const isHighlight = fund.highlight ? 'ring-2 ring-salesian-red ring-offset-2' : '';
-                        const baseUrl = "http://181.197.198.42/index.php/";
+                        const baseUrl = "http://atom.donboscosur.org/index.php/";
                         const fullUrl = baseUrl + fund.slug + "?sf_culture=es";
                         const imgUrl = "images/fondos/" + fund.slug + ".jpg";
                         const objectPosition = fund.imageAlign || 'object-top';
@@ -446,7 +446,7 @@
                     <p class="text-sm text-gray-400 mt-1">Preservando la historia para el futuro.</p>
                 </div>
                 <div class="flex space-x-6">
-                    <a href="http://181.197.198.42/" class="text-gray-400 hover:text-salesian-blue transition">
+                    <a href="http://atom.donboscosur.org/" class="text-gray-400 hover:text-salesian-blue transition">
                         Acceder al Sistema Completo (Atom)
                     </a>
                 </div>
