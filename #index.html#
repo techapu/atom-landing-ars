@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivo Histórico Salesiano - Argentina Sur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        salesian: {
+                            blue: '#003087',
+                            dark: '#00205B',
+                            light: '#4169E1',
+                            gray: '#F3F4F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#003087 0.5px, transparent 0.5px), radial-gradient(#003087 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.05;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        .card-shadow:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <!-- Placeholder Logo -->
+                    <div class="w-10 h-10 bg-salesian-blue rounded-lg flex items-center justify-center text-white font-bold text-xl font-serif">A</div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-salesian-dark leading-tight">Archivo Histórico Salesiano</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Argentina Sur</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-salesian-blue font-medium transition">Inicio</a>
+                    <a href="#inspiradores" class="text-gray-600 hover:text-salesian-blue font-medium transition">Inspiradores</a>
+                    <a href="#fondos" class="text-gray-600 hover:text-salesian-blue font-medium transition">Fondos Documentales</a>
+                    <a href="http://181.197.198.42/" class="px-4 py-2 bg-salesian-blue text-white rounded-full text-sm font-medium hover:bg-salesian-dark transition shadow-sm">
+                        Acceso Atom
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="relative bg-white overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 font-serif tracking-tight mb-6">
+                Memoria Viva de la <br>
+                <span class="text-salesian-blue">Patagonia Salesiana</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Custodiando el legado histórico, documental y fotográfico de los misioneros que forjaron caminos en el sur argentino.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="mt-10 max-w-xl mx-auto relative">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-salesian-blue to-salesian-light rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative">
+                        <input type="text" 
+                               id="search-input"
+                               name="q"
+                               class="block w-full rounded-full border-0 py-4 pl-6 pr-14 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-salesian-blue sm:text-lg sm:leading-6" 
+                               placeholder="Buscar en el archivo (ej: Fagnano, Viedma...)"
+                               hx-post="/api/search" 
+                               hx-trigger="keyup changed delay:500ms" 
+                               hx-target="#search-results">
+                        <div class="absolute inset-y-0 right-0 flex py-1.5 pr-1.5">
+                            <button class="inline-flex items-center rounded-full bg-salesian-blue px-4 text-white hover:bg-salesian-dark">
+                                <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spiritual Context Section (Inspiradores) -->
+    <section id="inspiradores" class="py-16 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-salesian-blue font-semibold tracking-wider uppercase text-sm">Nuestra Guía Espiritual</span>
+                <h2 class="text-3xl font-serif font-bold text-gray-900 mt-2">Bajo el amparo de nuestros padres</h2>
+                <div class="w-24 h-1 bg-salesian-blue mx-auto mt-4 rounded-full opacity-20"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <!-- Don Bosco -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden mb-4 relative">
+                        <!-- Placeholder text if image fails -->
+                         <div class="absolute inset-0 bg-salesian-dark text-white flex items-center justify-center text-3xl font-serif font-bold">DB</div>
+                         <!-- Replace src with real portrait URL -->
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Don_Bosco.jpg/220px-Don_Bosco.jpg" alt="San Juan Bosco" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">San Juan Bosco</h3>
+                    <p class="text-sm text-gray-500 mt-1 italic">"Padre y Maestro de la Juventud"</p>
+                </div>
+
+                <!-- Ceferino -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden mb-4 relative">
+                         <div class="absolute inset-0 bg-salesian-blue text-white flex items-center justify-center text-3xl font-serif font-bold">CN</div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Ceferino_Namuncura.jpg" alt="Beato Ceferino Namuncurá" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Beato Ceferino Namuncurá</h3>
+                    <p class="text-sm text-gray-500 mt-1 italic">"Hijo de esta tierra, Lirio de la Patagonia"</p>
+                    <a href="http://181.197.198.42/index.php/fondo-ceferino-namuncura" class="mt-2 text-xs text-salesian-blue hover:underline">Ver Fondo Documental &rarr;</a>
+                </div>
+
+                <!-- Zatti -->
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden mb-4 relative">
+                         <div class="absolute inset-0 bg-salesian-light text-white flex items-center justify-center text-3xl font-serif font-bold">AZ</div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Artemide_Zatti_%281880-1951%29.jpg" alt="San Artémides Zatti" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">San Artémides Zatti</h3>
+                    <p class="text-sm text-gray-500 mt-1 italic">"El pariente de todos los pobres"</p>
+                    <a href="http://181.197.198.42/index.php/fondo-artemides-zatti" class="mt-2 text-xs text-salesian-blue hover:underline">Ver Fondo Documental &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Funds Grid -->
+    <main id="fondos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex items-end justify-between mb-8 border-b border-gray-200 pb-4">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 font-serif">Fondos Personales</h2>
+                <p class="mt-2 text-gray-600">Explore la documentación histórica organizada por figuras salesianas.</p>
+            </div>
+            <div class="hidden sm:block text-sm text-gray-500">
+                Mostrando 25 fondos
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="funds-grid">
+            <!-- Template Script to generate cards helps keep HTML clean -->
+            <script>
+
+
+	      const funds = [
+                    { name: "Beauvoir, José María", years: "1850-1930", role: "Misionero en Río Grande, Puerto Deseado", desc: "12 fotografías + copias. Cartas manuscritas en italiano.", slug: "fondo-jose-maria-beauvoir", color: "bg-blue-100" },
+                    { name: "Bernabé, Juan", years: "1860-1932", role: "Arquitecto constructor", desc: "Constructor de 22 edificios en Argentina y Chile. Memorias de la Candelaria.", slug: "fondo-juan-bernabe", color: "bg-gray-100" },
+                    { name: "Bonacina, Pedro", years: "1859-1927", role: "Misionero en Río Colorado", desc: "19 fotografías. Fundador de Fortín Mercedes. Don Bosco en América.", slug: "fondo-pedro-bonacina", color: "bg-slate-100" },
+                    { name: "Borgatello, Maggiorino", years: "1857-1929", role: "Director de Museo", desc: "Fundador de museos en Punta Arenas y Río Grande. Memorias.", slug: "fondo-maggiorino-borgatello", color: "bg-stone-100" },
+                    { name: "Borghino, Miguel", years: "1855-1929", role: "Fundador en Bahía Blanca", desc: "4 fotografías. Borrador de libro de Szanto.", slug: "fondo-miguel-borghino", color: "bg-indigo-50" },
+                    { name: "Brentana, José María", years: "1870-1944", role: "Misionero y Titiritero", desc: "17 fotografías. Misionero en Neuquén. 'El santo desorden'.", slug: "fondo-jose-maria-brentana", color: "bg-blue-50" },
+                    { name: "Buodo, Angel", years: "1867-1947", role: "Misionero en La Pampa", desc: "2 fotografías. Llegó en 1914. Valla sobre Ángel Buodo.", slug: "fondo-angel-buodo", color: "bg-emerald-50" },
+                    { name: "Cagliero, Juan (Cardenal)", years: "1838-1926", role: "Vicario y Pro Nuncio", desc: "57 fotografías. Rescatado por Don Bosco. 'El apóstol de la Patagonia'.", slug: "fondo-juan-cagliero", highlight: true },
+                    { name: "Cavalli, Carlo", years: "1849-1917", role: "Confesor de Zatti", desc: "Constructor de catedral de Bahía Blanca. Cartas manuscritas.", slug: "fondo-carlo-cavalli", color: "bg-cyan-50" },
+                    { name: "Costamagna, Santiago", years: "1846-1921", role: "Acompañó a Roca", desc: "4 fotografías. Campaña al desierto. Libro de Walter Paris.", slug: "fondo-santiago-costamagna", color: "bg-orange-50" },
+                    { name: "Crestanello, Augusto", years: "1862-1925", role: "Biógrafo de Laura Vicuña", desc: "Fundador en Comodoro Rivadavia. CD de Ernesto.", slug: "fondo-augusto-crestanello", color: "bg-teal-50" },
+                    { name: "Esandi, Nicolás", years: "1876-1952", role: "Primer Obispo de Viedma", desc: "8 fotografías. Cartas manuscritas en italiano.", slug: "fondo-nicolas-esandi", color: "bg-violet-50" },
+                    { name: "Fagnano, José", years: "1844-1916", role: "Prefecto Apostólico", desc: "2 fotografías. Magallanes e islas Malvinas. Fundó centros de misión.", slug: "fondo-jose-fagnano", highlight: true },
+                    { name: "Garrone, Evasio", years: "1861-1911", role: "El Padre Dotor", desc: "4 fotografías. Hospital San José. Entraigas 'El Padre Dotor'.", slug: "fondo-evasio-garrone", color: "bg-green-50" },
+                    { name: "Gavotto, Mateo", years: "1848-1922", role: "Misionero en Chos Malal", desc: "5 fotografías. Compañero de Panaro.", slug: "fondo-mateo-gavotto", color: "bg-amber-50" },
+                    { name: "Genghini, Zacarías", years: "1870-1945", role: "Fundador en Bariloche", desc: "4 fotografías. Cartas manuscritas en italiano.", slug: "fondo-zacarias-genghini", color: "bg-lime-50" },
+                    { name: "Migone, Mario Luis", years: "1863-1937", role: "Misionero en Malvinas", desc: "Fundó usina y cine. Revista Chrónica (inédita).", slug: "fondo-mario-luis-migone", color: "bg-sky-50" },
+                    { name: "Milanesio, Domingo", years: "1843-1922", role: "Mediador con Caciques", desc: "17 fotografías. Llegó en 1877. 'Patirú Domingo'.", slug: "fondo-domingo-milanesio", highlight: true },
+                    { name: "Namuncurá, Ceferino", years: "1886-1905", role: "Beato Mapuche", desc: "11 fotografías. 'La sangre de la tierra'.", slug: "fondo-ceferino-namuncura", highlight: true },
+                    { name: "Panaro, Bartolomé", years: "...-1918", role: "Fundador en Chos Malal", desc: "3 fotografías. Capilla Inmaculada Concepción (1888).", slug: "fondo-bartolome-panaro", color: "bg-rose-50" },
+                    { name: "Rossetti, Carlo", years: "1864-1921", role: "Hermano Coadjutor", desc: "2 fotografías. Autor de la 'Crónica' de Bahía Blanca.", slug: "fondo-carlo-rossetti", color: "bg-fuchsia-50" },
+                    { name: "Stefenelli, Alejandro", years: "1864-1952", role: "Ingeniero Salesiano", desc: "5 fotografías. Acequias del alto Valle. Observatorios.", slug: "fondo-alejandro-stefenelli", color: "bg-blue-50" },
+                    { name: "Vacchina, Bernardo", years: "1859-1935", role: "Fundador de Hospitales", desc: "6 fotografías. Primer hospital de Rawson. Libro de Vanzini.", slug: "fondo-bernardo-vacchina", color: "bg-red-50" },
+                    { name: "Zatti, Artémides", years: "1880-1951", role: "Santo Enfermero", desc: "196 fotografías numeradas. Vicedirector del hospital de Viedma.", slug: "fondo-artemides-zatti", highlight: true },
+                    { name: "Zenone, Juan", years: "1870-1941", role: "Misionero con Selk'nam", desc: "1 fotografía. Estancia Viamonte. Enseñó cría de ovejas.", slug: "fondo-juan-zenone", color: "bg-stone-100" }
+                ];
+
+                const grid = document.getElementById('funds-grid');
+                
+                funds.forEach(fund => {
+                    const initials = fund.name.split(',')[1].trim().charAt(0) + fund.name.split(',')[0].charAt(0);
+                    const isHighlight = fund.highlight ? 'ring-2 ring-salesian-blue ring-offset-2' : '';
+                    const baseUrl = "http://181.197.198.42/index.php/";
+                    const fullUrl = baseUrl + fund.slug + "?sf_culture=es";
+
+                    const cardHTML = `
+                        <a href="${fullUrl}" class="group block h-full">
+                            <article class="bg-white rounded-2xl overflow-hidden card-shadow h-full border border-gray-100 flex flex-col ${isHighlight}">
+                                <div class="h-24 ${fund.color || 'bg-gray-100'} relative p-4 flex items-start justify-between">
+                                    <div class="w-12 h-12 rounded-full bg-white/90 backdrop-blur text-salesian-blue font-bold flex items-center justify-center shadow-sm text-lg font-serif">
+                                        ${initials}
+                                    </div>
+                                    <span class="text-xs font-mono text-gray-500 bg-white/50 px-2 py-1 rounded">${fund.years}</span>
+                                </div>
+                                <div class="p-6 flex-1 flex flex-col">
+                                    <h3 class="font-serif font-bold text-lg text-gray-900 group-hover:text-salesian-blue transition mb-1">
+                                        ${fund.name}
+                                    </h3>
+                                    <p class="text-sm font-medium text-salesian-light mb-3">${fund.role}</p>
+                                    <p class="text-sm text-gray-500 leading-relaxed mb-4 flex-1">
+                                        ${fund.desc}
+                                    </p>
+                                    <div class="mt-auto flex items-center text-salesian-blue text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                                        Explorar Fondo <span class="ml-1">&rarr;</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </a>
+                    `;
+                    grid.insertAdjacentHTML('beforeend', cardHTML);
+                });
+            </script>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-base text-gray-400">&copy; 2025 Archivo Histórico Salesiano - Argentina Sur.</p>
+                    <p class="text-sm text-gray-400 mt-1">Preservando la historia para el futuro.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="http://181.197.198.42/" class="text-gray-400 hover:text-salesian-blue transition">
+                        Acceder al Sistema Completo (Atom)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
